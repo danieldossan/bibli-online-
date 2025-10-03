@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil | Biblioteca Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="menu-icon" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <div class="profile-icon" onclick="toggleProfileMenu()">
+                <i class="fa-solid fa-user-circle"></i>
+            </div>
+        </div>
+    </header>
+
+    <nav id="side-menu">
+        <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> I - Início</a></li>
+            <li><a href="categorias.html"><i class="fas fa-book-open"></i> C - Categoria</a></li>
+            <li><a href="favoritos.html"><i class="fas fa-star"></i> F - Favoritos</a></li>
+            <li><a href="politica.html"><i class="fas fa-user-shield"></i> P - Política de Privacidade</a></li>
+            <li><a href="configuracoes.html"><i class="fas fa-cog"></i> C - Configuração</a></li>
+        </ul>
+    </nav>
+
+    <nav id="profile-menu">
+        <ul>
+            <li><a href="perfil.html"><i class="fas fa-user"></i> Meu Perfil</a></li>
+            <li><a href="configuracoes.html"><i class="fas fa-cog"></i> Configurações</a></li>
+            <li><a href="#" onclick="fazerLogout(); return false;"><i class="fas fa-sign-out-alt"></i> Sair</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h2>Meu Perfil</h2>
+        
+        <div class="profile-container">
+            
+            <div id="profileView" class="profile-view">
+                <div class="profile-header">
+                    <i class="fas fa-user-circle profile-avatar"></i>
+                    <h3 id="userName">Nome do Usuário</h3>
+                    <p id="userEmail">email@exemplo.com</p>
+                    <button class="edit-button" onclick="toggleEditMode(true)">Editar Perfil</button>
+                </div>
+                
+                <div class="profile-details">
+                    <h4>Informações da Conta</h4>
+                    <div class="info-group">
+                        <label>E-mail:</label>
+                        <span id="displayEmail">email@exemplo.com</span>
+                    </div>
+                    <div class="info-group">
+                        <label>Membro desde:</label>
+                        <span id="memberSince">Junho de 2023</span>
+                    </div>
+                    <div class="info-group">
+                        <label>Total de Livros Lidos:</label>
+                        <span id="booksRead">14</span>
+                    </div>
+                    <div class="info-group">
+                        <label>Categoria Favorita:</label>
+                        <span id="favoriteCategory">Ficção Distópica</span>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <h4>Ações</h4>
+                    <button class="action-button primary-action">Ver Histórico de Leitura</button>
+                    <button class="action-button secondary-action">Alterar Senha</button>
+                </div>
+
+            </div>
+
+            <div id="profileEdit" class="profile-edit-form hidden">
+                <form id="editForm">
+                    <div class="form-group">
+                        <label for="editName">Nome:</label>
+                        <input type="text" id="editName" value="Nome do Usuário">
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">E-mail:</label>
+                        <input type="email" id="editEmail" value="email@exemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="editBooksRead">Livros Lidos:</label>
+                        <input type="number" id="editBooksRead" value="14">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="action-button primary-action">Salvar Alterações</button>
+                        <button type="button" class="action-button secondary-action" onclick="toggleEditMode(false)">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+            
+        </div>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>

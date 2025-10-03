@@ -1,0 +1,982 @@
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #ecf0f1;
+  --text-color: #34495e;
+  --accent-color: #3498db;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-medium: rgba(0, 0, 0, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background-color: var(--primary-color);
+  color: #fff;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px var(--shadow-light);
+}
+
+.header-content {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile-icon img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+.menu-icon, .profile-icon {
+  font-size: 28px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.menu-icon:hover, .profile-icon:hover {
+  transform: scale(1.1);
+}
+
+#side-menu {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 280px;
+  height: 100%;
+  background-color: #34495e;
+  color: #fff;
+  padding-top: 80px;
+  transition: left 0.3s ease-in-out;
+  z-index: 999;
+  box-shadow: 2px 0 5px var(--shadow-medium);
+}
+
+#side-menu.show {
+  left: 0;
+}
+
+#side-menu ul, #profile-menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+#side-menu li a, #profile-menu li a {
+  display: block;
+  padding: 15px 25px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1em;
+  transition: background-color 0.3s, padding-left 0.3s;
+  display: flex;
+  align-items: center;
+}
+
+#side-menu li a:hover, #profile-menu li a:hover {
+  background-color: #2c3e50;
+  padding-left: 30px;
+}
+
+#side-menu li a i, #profile-menu li a i {
+  margin-right: 10px;
+}
+
+#profile-menu {
+  position: fixed;
+  top: 0;
+  right: -280px;
+  width: 280px;
+  height: 100%;
+  background-color: #34495e;
+  color: #fff;
+  padding-top: 80px;
+  transition: right 0.3s ease-in-out;
+  z-index: 999;
+  box-shadow: -2px 0 5px var(--shadow-medium);
+}
+
+#profile-menu.show-profile {
+  right: 0;
+}
+
+main {
+  flex-grow: 1;
+  padding: 90px 20px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.search-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 0 30px 0;
+  position: relative;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  padding-right: 45px;
+}
+
+.search-container input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 8px var(--accent-color);
+}
+
+.search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7f8c8d;
+}
+
+.book-list {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.book {
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px var(--shadow-light);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 150px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.book:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px var(--shadow-medium);
+}
+
+.book img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 5px var(--shadow-light);
+}
+
+.book-details h3 {
+  font-size: 1.1em;
+  margin-bottom: 5px;
+  color: var(--primary-color);
+}
+
+.book-details p {
+  font-size: 0.9em;
+  color: #7f8c8d;
+}
+
+/* Estilos para a página de categorias */
+.page-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2em;
+    color: var(--primary-color);
+}
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.category-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px var(--shadow-light);
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 200px;
+    text-decoration: none;
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px var(--shadow-medium);
+}
+
+.category-icon {
+    font-size: 3em;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.category-card h3 {
+    font-size: 1.2em;
+    margin: 0;
+}
+
+/* Estilos para a página de perfil e política de privacidade */
+.perfil-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 90px;
+}
+
+.perfil-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px var(--shadow-light);
+    padding: 30px;
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+}
+
+.perfil-header {
+    margin-bottom: 20px;
+}
+
+.perfil-foto {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.perfil-card h2 {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.perfil-card p {
+    font-size: 1em;
+    color: #7f8c8d;
+}
+
+.perfil-info, .livros-emprestados {
+    text-align: left;
+    margin-top: 20px;
+}
+
+.perfil-info h3, .livros-emprestados h3 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.perfil-info ul, .livros-emprestados ul {
+    list-style: none;
+    padding: 0;
+}
+
+.perfil-info li, .livros-emprestados li {
+    background-color: var(--secondary-color);
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+/* --- RESPONSIVIDADE --- */
+
+/* Ajustes para telas pequenas (smartphones) */
+@media (max-width: 600px) {
+  /* Diminui o espaçamento geral para melhor aproveitamento da tela */
+  main {
+    padding: 80px 10px 10px 10px;
+  }
+
+  /* Ajusta o tamanho da fonte do cabeçalho */
+  header .menu-icon, header .profile-icon {
+    font-size: 24px;
+  }
+
+  /* Reduz o espaçamento e a fonte do menu lateral */
+  #side-menu, #profile-menu {
+    width: 250px;
+    padding-top: 70px;
+  }
+
+  #side-menu li a, #profile-menu li a {
+    font-size: 0.9em;
+    padding: 12px 20px;
+  }
+
+  /* Faz com que cada livro ocupe quase a largura total em telas muito pequenas */
+  .book {
+    width: 90%;
+    margin: 0 auto 15px auto;
+  }
+
+  .book-list {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Ajusta o padding do cartão de perfil/política */
+  .perfil-card {
+    padding: 20px;
+  }
+}
+
+/* Ajustes para telas um pouco maiores (smartphones grandes e tablets pequenos) */
+@media (min-width: 601px) and (max-width: 900px) {
+    /* Faz com que os livros ocupem metade da tela para mostrar dois por linha */
+    .book {
+      width: 45%;
+    }
+}
+/* Estilos para a página de login */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f2f5;
+}
+
+.login-card {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-card h2 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 2em;
+}
+
+.login-card p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: bold;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-login:hover {
+    background-color: #0056b3;
+}
+
+.forgot-password {
+    display: block;
+    margin-top: 20px;
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+/* ===================================== */
+/* 3. Ajustando o HEADER e Fundo (Geral) */
+/* ===================================== */
+
+/* Ajuste o corpo da página para uma fonte moderna e um fundo suave */
+body {
+    font-family: 'Arial', sans-serif; 
+    margin: 0;
+    padding: 0;
+    background-color: #F4F7F9; /* Fundo cinza claro suave */
+}
+
+/* AJUSTE GERAL DO HEADER */
+header {
+    background-color: #4A90E2; /* Um azul limpo para o cabeçalho */
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky; /* Mantém o cabeçalho no topo ao rolar */
+    top: 0;
+    z-index: 100;
+}
+
+/* Se você for adicionar o logo depois, use este ajuste: */
+.header-content {
+    display: flex;
+    align-items: center; /* Alinha os itens verticalmente no centro */
+    justify-content: space-between; 
+    padding: 10px 15px; 
+}
+
+
+/* ===================================== */
+/* 2. Melhorando a Barra de Pesquisa */
+/* ===================================== */
+
+.search-container {
+    display: flex;
+    align-items: center;
+    max-width: 600px;
+    margin: 20px auto; /* Centraliza a barra de pesquisa */
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    padding: 5px 15px;
+    background-color: #fff; /* Fundo branco para o container */
+}
+
+#searchInput {
+    flex-grow: 1;
+    border: none;
+    padding: 8px 10px;
+    font-size: 1em;
+    outline: none; /* Remove a borda azul ao clicar */
+    background-color: transparent;
+}
+
+.search-icon {
+    color: #666;
+    margin-right: 10px;
+}
+
+
+/* ===================================== */
+/* 1. Melhorando o Visual da Lista de Livros */
+/* ===================================== */
+
+/* Melhorar a exibição da lista (Grid com 3 colunas em telas maiores) */
+.book-list {
+    display: grid;
+    /* Define 3 colunas de tamanho flexível, ajustando para telas menores */
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); 
+    gap: 20px; /* Espaçamento entre os livros */
+    padding: 20px;
+}
+
+/* Estilo do Card individual do livro */
+.book {
+    background-color: #fff; /* Fundo branco para os cards */
+    border-radius: 8px;
+    overflow: hidden; /* Garante que a imagem fique dentro da borda */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    transition: transform 0.3s ease; /* Transição para o efeito hover */
+    text-align: center;
+}
+
+.book:hover {
+    /* Efeito sutil quando o mouse passa por cima */
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); 
+}
+
+/* Imagem da capa */
+.book img {
+    width: 100%;
+    /* Garante que a altura seja uniforme para todas as capas */
+    height: 220px; 
+    /* Faz a imagem preencher o espaço sem distorcer (cortando se necessário) */
+    object-fit: cover; 
+    border-bottom: 1px solid #eee;
+}
+
+/* Detalhes (Título e Autor) */
+.book-details {
+    padding: 10px;
+}
+
+.book-details h3 {
+    font-size: 1em;
+    margin: 5px 0 0;
+    color: #333;
+}
+
+.book-details p {
+    font-size: 0.85em;
+    color: #777;
+    margin: 0;
+}
+/* Este código já está no seu style.css se você copiou o que te enviei! */
+.book-list {
+    display: grid;
+    /* Isso cria colunas. O 'auto-fill' e 'minmax(150px, 1fr)' garante 
+       que caibam o máximo de livros que puderem, cada um com no mínimo 150px de largura. */
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); 
+    gap: 20px; /* Espaçamento entre os livros */
+    padding: 20px;
+}
+/* ESTILIZAÇÃO PARA A PÁGINA DE CATEGORIAS */
+
+/* Contêiner dos botões de categoria */
+.category-list {
+    display: flex;
+    flex-wrap: wrap; /* Permite que os botões quebrem a linha */
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center; /* Centraliza os botões */
+}
+
+/* Estilo para os botões */
+.category-button {
+    background-color: #4A90E2; /* Cor primária */
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.category-button:hover, .category-button.active {
+    background-color: #357ABD; /* Cor mais escura ao passar o mouse ou selecionar */
+}
+
+/* Lista de Livros Filtrados (Layout similar ao index.html) */
+.book-list-filtered {
+    display: grid;
+    /* Adapta-se bem à tela */
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); 
+    gap: 20px; 
+    padding: 20px 0;
+}
+
+/* Estilo para cada item/card de livro na lista filtrada */
+.book-category-item {
+    text-align: center;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    transition: transform 0.2s;
+}
+
+.book-category-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.book-category-item img {
+    width: 100%;
+    height: 180px; /* Altura da capa */
+    object-fit: cover;
+}
+
+.book-category-item .details {
+    padding: 10px;
+}
+
+.book-category-item h4 {
+    font-size: 1em;
+    margin: 0;
+    color: #333;
+}
+
+.book-category-item p {
+    font-size: 0.8em;
+    color: #777;
+    margin: 3px 0 0;
+}
+/* ===================================== */
+/* ESTILIZAÇÃO PARA A PÁGINA MEU PERFIL */
+/* ===================================== */
+
+.profile-container {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.profile-header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.profile-avatar {
+    font-size: 5em;
+    color: #4A90E2; /* Cor primária */
+    margin-bottom: 10px;
+}
+
+#userName {
+    margin: 5px 0;
+    font-size: 1.5em;
+    color: #333;
+}
+
+#userEmail {
+    color: #777;
+    margin-top: 0;
+}
+
+.edit-button {
+    background-color: #f0f0f0;
+    color: #4A90E2;
+    border: 1px solid #4A90E2;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.edit-button:hover {
+    background-color: #e0e0e0;
+}
+
+.profile-details h4, .profile-actions h4 {
+    border-bottom: 2px solid #4A90E2;
+    padding-bottom: 5px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    color: #4A90E2;
+}
+
+.info-group {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.info-group label {
+    font-weight: bold;
+    color: #555;
+}
+
+.info-group span {
+    color: #333;
+}
+
+.profile-actions {
+    text-align: center;
+}
+
+.action-button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: opacity 0.2s;
+}
+
+.action-button:hover {
+    opacity: 0.8;
+}
+
+.primary-action {
+    background-color: #4A90E2;
+    color: white;
+    border: none;
+}
+
+.secondary-action {
+    background-color: #eee;
+    color: #333;
+    border: 1px solid #ccc;
+}
+/* Estilo para a classe que ocultará o formulário */
+.hidden {
+    display: none !important;
+}
+
+/* Estilos básicos para os campos de formulário */
+.profile-edit-form {
+    padding: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.form-group input[type="text"], 
+.form-group input[type="email"],
+.form-group input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Garante que o padding não aumente a largura total */
+    font-size: 1em;
+}
+
+.form-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 10px;
+}
+/* ===================================== */
+/* ESTILIZAÇÃO PARA A PÁGINA CONFIGURAÇÕES */
+/* ===================================== */
+
+.settings-container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.settings-group {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.settings-group h3 {
+    font-size: 1.4em;
+    color: #4A90E2; /* Cor primária */
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+}
+
+.settings-group h3 i {
+    margin-right: 10px;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #f4f4f4;
+}
+
+.setting-item label {
+    font-size: 1em;
+    color: #333;
+}
+
+/* Estilo para o campo de seleção (Dropdown) */
+#language {
+    padding: 8px 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+/* Estilo para botões de ação */
+.setting-action-btn {
+    background: none;
+    border: 1px solid #4A90E2;
+    color: #4A90E2;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.setting-action-btn:hover {
+    background-color: #E6F0FE;
+}
+
+.delete-btn {
+    border: 1px solid #D9534F;
+    color: #D9534F;
+}
+
+.delete-btn:hover {
+    background-color: #FEEEEE;
+}
+
+/* ESTILO DO TOGGLE SWITCH (Interruptor) */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: #4A90E2;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.slider.round {
+    border-radius: 24px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+/* ===================================== */
+/* ESTILOS PARA MODO ESCURO (DARK MODE) */
+/* ===================================== */
+
+/* Corpo e Fundo */
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+}
+
+/* Cabeçalho */
+.dark-mode header {
+    background-color: #333;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Ícones do Header */
+.dark-mode .header-content .menu-icon i,
+.dark-mode .header-content .profile-icon i {
+    color: #f0f0f0;
+}
+
+/* Cards de Livro (index.html e categorias.html) */
+.dark-mode .book,
+.dark-mode .profile-container,
+.dark-mode .settings-container {
+    background-color: #2b2b2b;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.dark-mode .book-details h3 {
+    color: #f0f0f0;
+}
+
+.dark-mode .book-details p {
+    color: #aaa;
+}
+
+/* Barra de Pesquisa */
+.dark-mode .search-container {
+    background-color: #333;
+    border-color: #444;
+}
+
+.dark-mode #searchInput {
+    color: #f0f0f0;
+}
+
+.dark-mode .search-icon {
+    color: #999;
+}
+
+/* Menus Laterais (side-menu e profile-menu) */
+.dark-mode #side-menu,
+.dark-mode #profile-menu {
+    background-color: #222;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.dark-mode #side-menu a,
+.dark-mode #profile-menu a {
+    color: #f0f0f0;
+}
+
+.dark-mode #side-menu a:hover,
+.dark-mode #profile-menu a:hover {
+    background-color: #333;
+}
